@@ -20,7 +20,14 @@ Shujaat Khan, and Abdul Wahab
 
 For a known polarization vector \(\widehat{\mathbf p}\), the Fourier-domain current model is
 
-\[\widehat{\mathbf J}(\boldsymbol{\ell}) = \widehat{\mathbf p}\,\widehat f(\boldsymbol{\ell}) + i\left(\widehat{\mathbf p}\times\boldsymbol{\kappa}_{\boldsymbol{\ell}}\right) \widehat g(\boldsymbol{\ell}). \]
+\[
+\widehat{\mathbf J}(\boldsymbol{\ell})
+=
+\widehat{\mathbf p}\,\widehat f(\boldsymbol{\ell})
++
+i\left(\widehat{\mathbf p}\times\boldsymbol{\kappa}_{\boldsymbol{\ell}}\right)
+\widehat g(\boldsymbol{\ell}).
+\]
 
 Standard multichannel structured-Hankel completion can exploit common low-rank structure across the three current components, but it does not explicitly guarantee that every reconstructed Fourier coefficient satisfies this Maxwell source decomposition.
 
@@ -315,7 +322,7 @@ If the data are redistributed publicly, please ensure that their provenance and 
 
 If you use this code, please cite the associated manuscript:
 
-**A. K. Al-Shaqsi, H. M. Al-Subhi, X. Wang, S. Khan, and A. Wahab,  
+**S. Khan, and A. Wahab,  
 “Model-Consistent Three-Dimensional Structured-Hankel Completion for Sparse Multifrequency Electromagnetic Source Reconstruction.”**
 
 Publication venue, year, DOI, and BibTeX information can be added here once available.
