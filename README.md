@@ -18,16 +18,16 @@ Shujaat Khan, and Abdul Wahab
 
 ## Overview
 
-For a known polarization vector \(\widehat{\mathbf p}\), the Fourier-domain current model is
+For a known polarization vector $\widehat{\mathbf p}$, the Fourier-domain current model is
 
-\[
+$$
 \widehat{\mathbf J}(\boldsymbol{\ell})
 =
 \widehat{\mathbf p}\,\widehat f(\boldsymbol{\ell})
 +
 i\left(\widehat{\mathbf p}\times\boldsymbol{\kappa}_{\boldsymbol{\ell}}\right)
 \widehat g(\boldsymbol{\ell}).
-\]
+$$
 
 Standard multichannel structured-Hankel completion can exploit common low-rank structure across the three current components, but it does not explicitly guarantee that every reconstructed Fourier coefficient satisfies this Maxwell source decomposition.
 
@@ -38,7 +38,7 @@ MC-Hankel alternates between:
 3. conjugate-symmetry enforcement for real-valued spatial sources; and
 4. measured-data consistency.
 
-For the purely curl-type source \(J_1\), the longitudinal term is suppressed by enforcing \(\widehat f=0\). For the mixed source \(J_2\), both \(\widehat f\) and \(\widehat g\) are estimated.
+For the purely curl-type source $J_1$, the longitudinal term is suppressed by enforcing $\widehat f=0$. For the mixed source $J_2$, both $\widehat f$ and $\widehat g$ are estimated.
 
 ---
 
@@ -48,15 +48,15 @@ For the purely curl-type source \(J_1\), the longitudinal term is suppressed by 
 - Closed-form Maxwell-model projection at every reconstruction iteration.
 - Two source models:
   - **J1:** curl-type source;
-  - **J2:** mixed \(f\widehat{\mathbf p}+\widehat{\mathbf p}\times\nabla g\) source.
+  - **J2:** mixed $f\widehat{\mathbf p}+\widehat{\mathbf p}\times\nabla g$ source.
 - Sampling rates of **30%, 40%, and 50%**.
 - Clean measurements and **10 dB AWGN** experiments.
 - Comparison with:
   - zero-filled subsampling;
-  - complex \(\ell_1\)-compressed sensing;
+  - complex $\ell_1$-compressed sensing;
   - standard joint 3D ALOHA;
   - proposed MC-Hankel.
-- Full-volume evaluation using PSNR, tri-planar SSIM, NMSE, relative \(\ell_2\) error, Dice overlap, and Maxwell-model residual.
+- Full-volume evaluation using PSNR, tri-planar SSIM, NMSE, relative $\ell_2$ error, Dice overlap, and Maxwell-model residual.
 - Reproducible paired Monte Carlo trials.
 - Paired Wilcoxon signed-rank tests, Holm correction, bootstrap confidence intervals, effect sizes, and win rates.
 - Manuscript-ready figures, CSV summaries, and LaTeX tables.
@@ -185,11 +185,11 @@ The default experiments use:
 | Sources | J1, J2 |
 | Sampling rates | 30%, 40%, 50% |
 | Noise conditions | Clean, 10 dB AWGN |
-| Spatial reconstruction grid | \(101^3\) |
-| Hankel patch size | \(3\times3\times3\) |
+| Spatial reconstruction grid | $101^3$ |
+| Hankel patch size | $3\times3\times3$ |
 | J1 Hankel rank | 22 |
 | J2 Hankel rank | 30 |
-| ALOHA penalty \(\mu\) | 10 |
+| ALOHA penalty $\mu$ | 10 |
 | Structured-Hankel iterations | 30 |
 | Model relaxation | 1.0 |
 
@@ -244,7 +244,7 @@ The code reports full-volume and structural metrics including:
 - PSNR;
 - tri-planar SSIM;
 - NMSE;
-- relative \(\ell_2\) error;
+- relative $\ell_2$ error;
 - Dice overlap at two relative thresholds;
 - Maxwell-model residual;
 - reconstruction runtime.
@@ -254,8 +254,8 @@ For paired Monte Carlo analysis, the package additionally reports:
 - mean and median paired improvement;
 - bootstrap 95% confidence interval;
 - paired Wilcoxon signed-rank test;
-- Holm-adjusted \(p\)-value;
-- paired Cohen's \(d_z\);
+- Holm-adjusted $p$-value;
+- paired Cohen's $d_z$;
 - rank-biserial effect size;
 - trial win rate.
 
