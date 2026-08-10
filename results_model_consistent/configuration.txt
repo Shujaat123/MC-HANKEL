@@ -1,0 +1,9 @@
+Model-consistent 3D structured-Hankel Maxwell experiment
+Trials: 5 (set to 30 for final paper)
+Sampling rates: [0.3 0.4 0.5]
+SNRs: clean and 10 dB AWGN
+Spatial grid: 101^3
+Tri-planar SSIM slice stride: 5
+L1 mode: complex_dct
+J1: use_f=0, patch=3, rank=22, mu=10, iterations=30, model relaxation=1
+J2: use_f=1, patch=3, rank=30, mu=10, iterations=30, model relaxation=1
