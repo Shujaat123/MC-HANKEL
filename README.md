@@ -20,14 +20,7 @@ Shujaat Khan, and Abdul Wahab
 
 For a known polarization vector \(\widehat{\mathbf p}\), the Fourier-domain current model is
 
-\[
-\widehat{\mathbf J}(\boldsymbol{\ell})
-=
-\widehat{\mathbf p}\,\widehat f(\boldsymbol{\ell})
-+
-i\left(\widehat{\mathbf p}\times\boldsymbol{\kappa}_{\boldsymbol{\ell}}\right)
-\widehat g(\boldsymbol{\ell}).
-\]
+\[\widehat{\mathbf J}(\boldsymbol{\ell}) = \widehat{\mathbf p}\,\widehat f(\boldsymbol{\ell}) + i\left(\widehat{\mathbf p}\times\boldsymbol{\kappa}_{\boldsymbol{\ell}}\right) \widehat g(\boldsymbol{\ell}). \]
 
 Standard multichannel structured-Hankel completion can exploit common low-rank structure across the three current components, but it does not explicitly guarantee that every reconstructed Fourier coefficient satisfies this Maxwell source decomposition.
 
