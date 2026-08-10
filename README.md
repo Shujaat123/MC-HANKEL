@@ -12,7 +12,7 @@ The accompanying manuscript is titled:
 
 ### Authors
 
-Atyab Khalifa Al-Shaqsi, Heba Mohammed Al-Subhi, Xianchao Wang, Shujaat Khan, and Abdul Wahab
+Shujaat Khan, and Abdul Wahab
 
 ---
 
