@@ -1,0 +1,12 @@
+# Generated v2 calculations and optional release download
+/results/
+/published/
+*.asv
+*.m~
+*.autosave
+*.mex*
+*.part.mat
+*.zip
+*.patch
+.DS_Store
+Thumbs.db

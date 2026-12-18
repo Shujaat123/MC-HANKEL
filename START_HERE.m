@@ -1,11 +1,5 @@
-
-%% START_HERE
-% Main entry point for the public MC-HANKEL repository.
-% Validates the installation and runs the model-consistent experiment.
-clear; clc; close all;
-root_dir = fileparts(mfilename('fullpath'));
-if isempty(root_dir), root_dir = pwd; end
-addpath(root_dir);
-
-validate_installation;
-run(fullfile(root_dir,'START_HERE_MODEL_CONSISTENT.m'));
+% MC-HANKEL v2.0 | Quick start from the repository root
+% Run this script in a fresh MATLAB session with the repository as Current Folder.
+% For the complete study, run run_mc_hankel('all') instead.
+run_mc_hankel('smoke');
+view_trial('J2',10,40,'smoke');

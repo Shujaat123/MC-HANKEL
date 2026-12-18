@@ -1,272 +1,79 @@
 # MC-HANKEL
 
-## Model-Consistent 3D Structured-Hankel Completion for Electromagnetic Source Reconstruction
+**3D electromagnetic source reconstruction from sparse multi-frequency magnetic far fields**
 
-MATLAB implementation of **MC-Hankel**, a model-consistent three-dimensional structured-Hankel completion framework for reconstructing electromagnetic current sources from sparse multifrequency far-field measurements.
+Shujaat Khan and Abdul Wahab · MATLAB · [MIT license](LICENSE) · [Release notes](RELEASE_NOTES.md)
 
-The method combines joint 3D structured-Hankel low-rank completion with an explicit projection onto the admissible Maxwell source model, helping keep reconstructed vector Fourier coefficients physically consistent during completion.
+MC-Hankel alternates joint structured-Hankel completion of the three current components with projection onto a source model with **known polarization**. This repository contains the two input datasets, the MATLAB solvers, the experimental controls and the trial-level results.
 
-### Authors
+![Central magnitude slices for J1 and J2 at 30 percent sampling](docs/slices.png)
 
-**Shujaat Khan and Abdul Wahab**
+*Trial 1 at 30% sampling. Each row uses its reference peak for the color scale. IF projects the input and final estimate. MC also projects during every iteration. The J2 reconstructions share a mean estimated from the acquired data.*
 
----
+## Quick start
 
-## Overview
+Open the repository root in MATLAB. Keep it as the Current Folder and leave the historical code off your MATLAB path. The reference experiments used MATLAB R2024a Update 6 on 64-bit Windows. The scripts use base MATLAB.
 
-For a known polarization vector $\widehat{\mathbf p}$, the Fourier-domain current model is
+| Goal | MATLAB command |
+| --- | --- |
+| Inspect the archived benchmark and count significant reductions | `verify_results('reference')` |
+| Run six small test cases and display the J2 example | `START_HERE` |
+| Compare the six cases with the archived scores | `verify_results('smoke')` |
+| Recompute all 24 primary conditions | `run_mc_hankel('benchmark')` |
+| Run the separate projection, DC, geometry and mismatch controls | `run_mc_hankel('controls')` |
+| Recompute both studies | `run_mc_hankel('all')` |
 
-$$ \widehat{\mathbf J}(\boldsymbol{\ell}) = \widehat{\mathbf p}\,\widehat f(\boldsymbol{\ell}) + i\left(\widehat{\mathbf p}\times\boldsymbol{\kappa}_{\boldsymbol{\ell}}\right) \widehat g(\boldsymbol{\ell}).$$
+The full run computes all four noise settings from the two input MAT files. No precomputed scores are used to reconstruct the currents. A run writes to `results/<study>/` and saves a checkpoint after each acquisition. Repeat the same command to resume. Use a fresh output folder after changing the data or code. Run one process per working copy.
 
-Standard multichannel structured-Hankel completion can exploit common low-rank structure across the three current components, but it does not explicitly guarantee that every reconstructed Fourier coefficient satisfies this Maxwell source decomposition.
-
-MC-Hankel alternates between:
-
-1. joint low-rank 3D structured-Hankel completion;
-2. projection onto the Maxwell source subspace;
-3. conjugate-symmetry enforcement for real-valued spatial sources; and
-4. measured-data consistency.
-
-For the purely curl-type source $J_1$, the longitudinal term is suppressed by enforcing $\widehat f=0$. For the mixed source $J_2$, both $\widehat f$ and $\widehat g$ are estimated.
-
----
-
-## Main Features
-
-- Model-consistent joint 3D structured-Hankel completion.
-- Closed-form Maxwell-model projection during reconstruction.
-- Two source models:
-  - **J1:** curl-type source;
-  - **J2:** mixed $f\widehat{\mathbf p}+\widehat{\mathbf p}\times\nabla g$ source.
-- Sampling rates of **30%, 40%, and 50%**.
-- Clean measurements and **10 dB AWGN** experiments.
-- Comparison with:
-  - zero-filled subsampling;
-  - complex $\ell_1$-compressed sensing;
-  - standard joint 3D ALOHA;
-  - proposed MC-Hankel.
-- Full-volume evaluation using PSNR, tri-planar SSIM, NMSE, relative $\ell_2$ error, Dice overlap, and Maxwell-model residual.
-- Deterministic paired Monte Carlo trials.
-- Paired Wilcoxon signed-rank tests, Holm correction, bootstrap confidence intervals, effect sizes, and win rates.
-
----
-
-## Repository Contents
-
-```text
-MC-HANKEL/
-├── README.md
-├── LICENSE
-├── CITATION.cff
-├── .gitignore
-├── START_HERE.m
-├── START_HERE_MODEL_CONSISTENT.m
-├── run_model_consistent_comparison.m
-├── validate_installation.m
-├── validate_model_projection.m
-├── source_registry_model_consistent.m
-├── mc_aloha3d_maxwell.m
-├── aloha3d_joint_admm.m
-├── project_maxwell_model.m
-├── maxwell_model_residual.m
-├── hankelize3d.m
-├── dehankelize3d.m
-├── l1cs_dct3_admm.m
-├── l1cs_joint_group_fista.m
-├── volume_metrics_3d.m
-├── paired_significance_analysis.m
-├── data/
-│   ├── J1_farfield.mat
-│   └── J2_farfield.mat
-└── results_model_consistent/
-    ├── configuration.txt
-    ├── MC3D_summary_metrics.csv
-    ├── MC3D_detailed_metrics.csv
-    ├── MC3D_paired_significance.csv
-    ├── Table1_MC3D_results.tex
-    ├── Fig1_MC3D_qualitative.png
-    ├── Fig2_MC3D_full_volume_metrics.png
-    └── Fig3_MC3D_model_residual.png
-```
-
-Additional MATLAB helper functions used by the reconstruction and visualization pipelines are included at the repository root.
-
-Large generated reconstruction checkpoints and high-resolution PDF renderings are intentionally excluded from Git tracking.
-
----
-
-## Requirements
-
-- MATLAB **R2019b or newer** is recommended.
-- CVX is **not required** by the supplied reconstruction pipeline.
-- The supplied paired statistical routines are implemented locally.
-
-Clone the repository:
-
-```bash
-git clone https://github.com/Shujaat123/MC-HANKEL.git
-cd MC-HANKEL
-```
-
-Then open MATLAB in the repository directory.
-
----
-
-## Quick Start
-
-Run the main entry point:
+After a full run, compare the trial scores by source, trial, SNR, rate and method. Control comparisons also match the variant.
 
 ```matlab
-START_HERE
+verify_results('benchmark')
+verify_results('controls')
+view_trial('J2',10,50)
+[volumes,snapshot] = view_trial('J1',Inf,30);
 ```
 
-This first validates the public package and then runs the model-consistent MC-Hankel experiment.
+The comparison checks the DC inputs, reference means and seven scores with absolute tolerance 1e-5. Timings are excluded. Numerical differences can depend on the MATLAB release and linear algebra libraries.
 
-You can also run the model-specific entry point directly:
+### Inspect the volumes without rerunning the solvers
+
+Download **MC-HANKEL-v2.0-results.zip** from [Releases](https://github.com/Shujaat123/MC-HANKEL/releases) and extract it in the repository root. The expected path is `published/spectra/`. The archive contains all 24 first-trial spectra, copies of the reference tables and SHA-256 checksums.
 
 ```matlab
-START_HERE_MODEL_CONSISTENT
+view_trial('J2',10,50,'reference')
+[volumes,snapshot] = view_trial('J1',Inf,30,'reference');
 ```
 
-To validate only the Maxwell projection:
+Rates in MATLAB viewer calls use percent. The CSV files use fractions. `Inf` denotes clean data.
 
-```matlab
-validate_model_projection
-```
+## What the benchmark measures
 
----
+J1 is a pure curl current. J2 combines a polarized term with a curl term. The primary comparison uses 30 independent paired trials per condition, two sources, 30%, 40% and 50% sampling, and clean, 20, 10 and 5 dB fields. Each acquisition is shared by all seven methods. This gives 720 acquisitions and 5,040 method evaluations.
 
-## Experimental Configuration
+| Comparator | Lower vector current error with MC | Lower held-out field error with MC |
+| --- | ---: | ---: |
+| Joint ALOHA | 24/24 | 24/24 |
+| Independent scalar completion | 24/24 | 24/24 |
+| Final projection only | 22/24 | 17/24 |
+| Input and final projection (IF) | 22/24 | 18/24 |
 
-The supplied experiment driver currently uses:
+Counts require a positive mean error reduction and a two-sided Holm-adjusted signed-rank probability below 0.05. Each metric and comparator has its own family of 24 conditions. [Paired results](reference/benchmark/paired.csv) include wins and pointwise 95% bootstrap intervals.
 
-```matlab
-cfg.num_trials = 5;
-```
+![Paired changes in current and prediction errors when adding internal projection](docs/paired.png)
 
-This is intended as a relatively quick reproducibility run. For the intended final Monte Carlo experiment, use:
+*IF minus MC, in percentage points. Filled symbols mark significant differences. Both methods use the same projected target, input and final projections, symmetry, data weight, ranks and iteration count.*
 
-```matlab
-cfg.num_trials = 30;
-cfg.volume_ssim_slice_stride = 1;
-```
+**Scope.** For clean J2 at 50% sampling the mean current gain over IF is only 0.04 percentage points. In the two additional geometries at 40% sampling and 10 dB, independent scalar completion gives lower mean current and field errors than MC. A projection residual near machine precision shows that the estimate satisfies the imposed model. It cannot establish reconstruction accuracy.
 
-The default experimental settings are:
+## Files and reproducibility
 
-| Setting | Value |
-|---|---|
-| Sources | J1, J2 |
-| Sampling rates | 30%, 40%, 50% |
-| Noise conditions | Clean, 10 dB AWGN |
-| Spatial reconstruction grid | $101^3$ |
-| Hankel patch size | $3\times3\times3$ |
-| J1 Hankel rank | 22 |
-| J2 Hankel rank | 30 |
-| ALOHA penalty $\mu$ | 10 |
-| Structured-Hankel iterations | 30 |
-| Model relaxation | 1.0 |
-
-Standard joint 3D ALOHA and MC-Hankel use the same patch size, rank, penalty, and iteration budget for each source. The explicit Maxwell-model projection is therefore the principal algorithmic distinction in the proposed reconstruction.
-
----
-
-## Reproducibility
-
-Sampling masks and AWGN realizations use deterministic trial-dependent random seeds. All reconstruction methods are evaluated using the same mask and noise realization within each paired trial.
-
-Running the full experiment generates outputs under:
-
-```text
-results_model_consistent/
-```
-
-including detailed metrics, summary metrics, paired statistics, figures, and optional reconstruction checkpoints.
-
-The repository intentionally tracks only compact CSV/PNG/TeX outputs. Large generated `.mat` checkpoints and high-resolution PDFs are ignored by `.gitignore`.
-
----
-
-## Evaluation Metrics
-
-The implementation reports:
-
-- PSNR;
-- tri-planar SSIM;
-- NMSE;
-- relative $\ell_2$ error;
-- Dice overlap at two relative thresholds;
-- Maxwell-model residual; and
-- reconstruction runtime.
-
-The paired Monte Carlo analysis additionally reports mean and median paired improvement, bootstrap 95% confidence intervals, paired Wilcoxon signed-rank tests, Holm-adjusted $p$-values, paired Cohen's $d_z$, rank-biserial effect size, and trial win rate.
-
----
-
-## Example Results
-
-### Qualitative reconstruction
-
-![MC-Hankel qualitative reconstruction](results_model_consistent/Fig1_MC3D_qualitative.png)
-
-### Full-volume metrics
-
-![MC-Hankel full-volume metrics](results_model_consistent/Fig2_MC3D_full_volume_metrics.png)
-
-### Maxwell-model residual
-
-![MC-Hankel model residual](results_model_consistent/Fig3_MC3D_model_residual.png)
-
-> **Statistical note:** The compact results currently included in this repository were generated using 5 paired trials for implementation/reproducibility checking. Final inferential statistical claims should use the intended larger Monte Carlo experiment.
-
----
-
-## Key Files
-
-| File | Purpose |
-|---|---|
-| `START_HERE.m` | Main public entry point |
-| `run_model_consistent_comparison.m` | Main J1/J2 Monte Carlo experiment |
-| `mc_aloha3d_maxwell.m` | Proposed model-consistent 3D structured-Hankel reconstruction |
-| `project_maxwell_model.m` | Projection onto the Maxwell source subspace |
-| `maxwell_model_residual.m` | Measures deviation from the assumed source model |
-| `aloha3d_joint_admm.m` | Standard joint 3D ALOHA baseline |
-| `l1cs_dct3_admm.m` | Complex $\ell_1$-CS baseline |
-| `validate_model_projection.m` | Numerical validation of the physical projection |
-| `volume_metrics_3d.m` | Full-volume quantitative metrics |
-| `paired_significance_analysis.m` | Paired statistical analysis |
-
----
-
-## Data
-
-The repository includes the supplied benchmark far-field files:
-
-```text
-data/J1_farfield.mat
-data/J2_farfield.mat
-```
-
-These files are required by the default experiment scripts.
-
----
+- [Protocol and column definitions](docs/protocol.md) describes sampling, noise, projection controls and the zero-frequency estimate.
+- [Primary results](reference/benchmark/) contain trial scores, summary statistics, paired comparisons and timing diagnostics.
+- [Controls](reference/controls/) contain 3,240 method evaluations and 120 iteration histories. Shared acquisitions are analyzed separately.
+- [Solver code](private/) includes the acquisition, scalar pilot, forward map, reconstruction and statistical analysis.
+- [Historical implementation](legacy/) preserves the original five-trial study at [fe82feb](https://github.com/Shujaat123/MC-HANKEL/tree/fe82feb6a5e5bc4355199206102ed1af75b59c7f). It supplies the exact J2 mean and uses the original noise calibration. Use the root entry points for v2.
 
 ## Citation
 
-If you use this code, please cite the associated work:
-
-**Shujaat Khan and Abdul Wahab,  
-“Model-Consistent Three-Dimensional Structured-Hankel Completion for Sparse Multifrequency Electromagnetic Source Reconstruction.”**
-
-Publication venue, year, DOI, and final BibTeX information can be added after publication. GitHub citation metadata are also provided in `CITATION.cff`.
-
----
-
-## License
-
-This project is licensed under the **MIT License**. See the [`LICENSE`](LICENSE) file for the full license text.
-
----
-
-## Contact
-
-For implementation questions, bug reports, or reproducibility issues, please open an issue in this GitHub repository.
+Use [CITATION.cff](CITATION.cff) for the software citation. The associated preprint is Shujaat Khan and Abdul Wahab, *Model-consistent structured-Hankel matrix completion for 3D sparse multi-frequency electromagnetic source reconstruction*, [arXiv:2608.12044](https://arxiv.org/abs/2608.12044). The v2 protocol and results are documented above.

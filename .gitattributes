@@ -1,0 +1,4 @@
+*.mat binary
+*.png binary
+/reference/**/*.csv -text
+/reference/*.csv -text

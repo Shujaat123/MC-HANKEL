@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use MC-HANKEL in your research, please cite this software and the associated manuscript."
+title: "MC-HANKEL: Model-Consistent 3D Structured-Hankel Completion for Electromagnetic Source Reconstruction"
+type: software
+authors:
+  - family-names: Khan
+    given-names: Shujaat
+  - family-names: Wahab
+    given-names: Abdul
+repository-code: "https://github.com/Shujaat123/MC-HANKEL"
+license: MIT
